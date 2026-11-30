@@ -18,6 +18,8 @@ Route.group({ prefix: "admin", as: "admin." }, () => {
   Route.get("/edit-product/:productId", adminController.getEditProduct);
 
   Route.post("edit-product", adminController.postEditProduct);
+
+  Route.post("delete-product", adminController.postDeleteProduct);
 });
 
 // module.exports = Route;
