@@ -12,6 +12,8 @@ Route.get("/cart", shopController.getCart);
 
 Route.post("/cart", shopController.postCart);
 
+Route.post("/cart-delete-item", shopController.postCartDeleteProduct);
+
 Route.get("/orders", shopController.getOrders);
 
 Route.get("/checkout", shopController.getCheckout);

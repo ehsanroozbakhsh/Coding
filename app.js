@@ -13,7 +13,17 @@ require("./routes/admin");
 require("./routes/shop");
 const { get404 } = require("./controllers/errors");
 
+const db = require("./util/database");
+
 const app = express();
+
+db.execute("SELECT * FROM products")
+  .then((result) => {
+    console.log(result);
+  })
+  .catch((err) => {
+    console.log(err);
+  });
 
 app.disable("x-powered-by");
 app.use(
