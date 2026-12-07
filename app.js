@@ -14,6 +14,8 @@ require("./routes/shop");
 const { get404 } = require("./controllers/errors");
 
 const sequelize = require("./util/database");
+const Product = require("./models/product");
+const User = require("./models/user");
 
 const app = express();
 
@@ -47,6 +49,9 @@ app.use(Route.router);
 // app.use(shopRoutes);
 
 app.use(get404);
+
+Product.belongsTo(User, { constraints: true, onDelete: "CASCADE" });
+User.hasMany(Product);
 
 sequelize
   .sync()
