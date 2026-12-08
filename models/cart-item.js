@@ -4,7 +4,7 @@ const sequelize = require("../util/database");
 
 const CartItem = sequelize.define("cartItem", {
   id: {
-    type: Sequelize.STRINGm,
+    type: Sequelize.INTEGER,
     autoIncrement: true,
     allowNull: false,
     primaryKey: true,
@@ -12,4 +12,4 @@ const CartItem = sequelize.define("cartItem", {
   quantity: Sequelize.INTEGER,
 });
 
-module.exports = Cart;
+module.exports = CartItem;
