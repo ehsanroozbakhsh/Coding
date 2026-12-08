@@ -7,8 +7,6 @@ const helmet = require("helmet");
 const { Route, route } = require("./routes/router");
 require("./routes/web");
 
-// const adminRoutes = require("./routes/admin");
-// const shopRoutes = require("./routes/shop");
 require("./routes/admin");
 require("./routes/shop");
 const { get404 } = require("./controllers/errors");
@@ -16,6 +14,9 @@ const { get404 } = require("./controllers/errors");
 const sequelize = require("./util/database");
 const Product = require("./models/product");
 const User = require("./models/user");
+const Cart = require("./models/cart");
+const CartItem = require("./models/cart-item");
+const { FORCE } = require("sequelize/lib/index-hints");
 
 const app = express();
 
@@ -38,25 +39,42 @@ app.locals.route = route;
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
 
-// path برای همه viewها (حل خطای "path is not defined")
 app.use((req, res, next) => {
-  res.locals.path = req.path;
-  next();
+  User.findByPk(1)
+    .then((user) => {
+      req.user = user;
+      next();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
 });
 
 app.use(Route.router);
-// app.use("/admin", adminRoutes);
-// app.use(shopRoutes);
 
 app.use(get404);
 
 Product.belongsTo(User, { constraints: true, onDelete: "CASCADE" });
 User.hasMany(Product);
+User.hasOne(Cart);
+Cart.belongsTo(User);
+Cart.belongsToMany(Product, { through: CartItem });
+Cart.belongsToMany(Cart, { through: CartItem });
 
 sequelize
-  .sync()
+  .sync({ force: true })
   .then((result) => {
-    // console.log(result);
+    return User.findByPk(1);
+    // app.listen(3000);
+  })
+  .then((user) => {
+    if (!user) {
+      return User.create({ name: "Ehsan", email: "test@tost.com" });
+    }
+    return user;
+  })
+  .then((user) => {
+    console.log(user);
     app.listen(3000);
   })
   .catch((err) => {
