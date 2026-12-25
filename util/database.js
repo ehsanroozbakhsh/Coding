@@ -19,8 +19,8 @@ const sequelize = new Sequelize("node-project", "root", "admin", {
 
 module.exports = sequelize; */
 
-const mogodb = requestAnimationFrame;
-const MongoClient = mogodb.MongoClient;
+const mongodb = require("mongodb");
+const MongoClient = mongodb.MongoClient;
 
 const mongoConnect = (callback) => {
   MongoClient.connect(
