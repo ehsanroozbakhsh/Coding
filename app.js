@@ -7,17 +7,19 @@ const helmet = require("helmet");
 const { Route, route } = require("./routes/router");
 require("./routes/web");
 
-require("./routes/admin");
-require("./routes/shop");
+// require("./routes/admin");
+// require("./routes/shop");
 const { get404 } = require("./controllers/errors");
 
+/* SEQUELIZE
 const sequelize = require("./util/database");
 const Product = require("./models/product");
 const User = require("./models/user");
 const Cart = require("./models/cart");
 const CartItem = require("./models/cart-item");
 const Order = require("./models/order");
-const OrderItem = require("./models/order-item");
+const OrderItem = require("./models/order-item"); */
+const mongoConnect = require("./util/database");
 
 const app = express();
 
@@ -41,20 +43,21 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use((req, res, next) => {
-  User.findByPk(1)
+  /* User.findByPk(1)
     .then((user) => {
       req.user = user;
       next();
     })
     .catch((err) => {
       console.log(err);
-    });
+    }); */
 });
 
 app.use(Route.router);
 
 app.use(get404);
 
+/* mySql
 Product.belongsTo(User, { constraints: true, onDelete: "CASCADE" });
 User.hasMany(Product);
 User.hasOne(Cart);
@@ -86,4 +89,9 @@ sequelize
   })
   .catch((err) => {
     console.log(err);
-  });
+  }); */
+
+mongoConnect((client) => {
+  console.log(client);
+  app.listen(3000);
+});
