@@ -8,18 +8,18 @@ Route.group({ prefix: "admin", as: "admin." }, () => {
     "products.create",
   );
 
-  Route.get("/products", adminController.getProducts);
+  // Route.get("/products", adminController.getProducts);
 
   // POST /admin/add-product
   Route.post("/add-product", adminController.postAddProduct).name(
     "products.store",
   );
 
-  Route.get("/edit-product/:productId", adminController.getEditProduct);
+  // Route.get("/edit-product/:productId", adminController.getEditProduct);
 
-  Route.post("/edit-product", adminController.postEditProduct);
+  // Route.post("/edit-product", adminController.postEditProduct);
 
-  Route.post("/delete-product", adminController.postDeleteProduct);
+  // Route.post("/delete-product", adminController.postDeleteProduct);
 });
 
 // module.exports = Route;

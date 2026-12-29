@@ -19,7 +19,7 @@ const Cart = require("./models/cart");
 const CartItem = require("./models/cart-item");
 const Order = require("./models/order");
 const OrderItem = require("./models/order-item"); */
-const mongoConnect = require("./util/database");
+const mongoConnect = require("./util/database").mongoConnect;
 
 const app = express();
 
@@ -51,6 +51,7 @@ app.use((req, res, next) => {
     .catch((err) => {
       console.log(err);
     }); */
+  next();
 });
 
 app.use(Route.router);
@@ -91,7 +92,6 @@ sequelize
     console.log(err);
   }); */
 
-mongoConnect((client) => {
-  console.log(client);
+mongoConnect(() => {
   app.listen(3000);
 });
