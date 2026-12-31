@@ -6,9 +6,8 @@ const helmet = require("helmet");
 
 const { Route, route } = require("./routes/router");
 require("./routes/web");
-
-// require("./routes/admin");
-// require("./routes/shop");
+require("./routes/admin");
+require("./routes/shop");
 const { get404 } = require("./controllers/errors");
 
 /* SEQUELIZE
